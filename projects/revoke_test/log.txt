@@ -1,0 +1,152 @@
+ninja: Entering directory `builddir'
+[0/1] Running external command qemu-run (wrapped by meson to set env)
+=== memory revocation benchmark ===
+pid                      : 1
+root_cap_index           : 0
+root_cap_begin           : 0x80000000
+root_cap_size            : 0x10000000
+root_cap_initial_cfree   : 64
+root_cap_csize           : 64
+tested_descendants       : 1..63
+test_region_base         : 0x80020000
+test_region_size         : 0x1000
+test_region_stride       : 0x1000
+warmup_runs_per_size     : 3
+measured_runs_per_size   : 10
+
+=== output format ===
+profile | descendants | derive cycles min/avg/max | revoke cycles min/avg/max | revoke syscall count min/avg/max
+
+=== profile: flat ===
+flat descendants=1 | derive cycles min/avg/max = 424/424/424 | revoke cycles min/avg/max = 358/358/358 | revoke calls min/avg/max = 1/1/1
+flat descendants=2 | derive cycles min/avg/max = 820/820/820 | revoke cycles min/avg/max = 396/396/396 | revoke calls min/avg/max = 1/1/1
+flat descendants=3 | derive cycles min/avg/max = 1216/1216/1216 | revoke cycles min/avg/max = 434/434/434 | revoke calls min/avg/max = 1/1/1
+flat descendants=4 | derive cycles min/avg/max = 1612/1612/1612 | revoke cycles min/avg/max = 472/472/472 | revoke calls min/avg/max = 1/1/1
+flat descendants=5 | derive cycles min/avg/max = 2008/2008/2008 | revoke cycles min/avg/max = 510/510/510 | revoke calls min/avg/max = 1/1/1
+flat descendants=6 | derive cycles min/avg/max = 2404/2404/2404 | revoke cycles min/avg/max = 548/548/548 | revoke calls min/avg/max = 1/1/1
+flat descendants=7 | derive cycles min/avg/max = 2800/2800/2800 | revoke cycles min/avg/max = 586/586/586 | revoke calls min/avg/max = 1/1/1
+flat descendants=8 | derive cycles min/avg/max = 3196/3196/3196 | revoke cycles min/avg/max = 624/624/624 | revoke calls min/avg/max = 1/1/1
+flat descendants=9 | derive cycles min/avg/max = 3592/3592/3592 | revoke cycles min/avg/max = 662/662/662 | revoke calls min/avg/max = 1/1/1
+flat descendants=10 | derive cycles min/avg/max = 3988/3988/3988 | revoke cycles min/avg/max = 700/700/700 | revoke calls min/avg/max = 1/1/1
+flat descendants=11 | derive cycles min/avg/max = 4384/4384/4384 | revoke cycles min/avg/max = 738/738/738 | revoke calls min/avg/max = 1/1/1
+flat descendants=12 | derive cycles min/avg/max = 4780/4780/4780 | revoke cycles min/avg/max = 776/776/776 | revoke calls min/avg/max = 1/1/1
+flat descendants=13 | derive cycles min/avg/max = 5176/5176/5176 | revoke cycles min/avg/max = 814/814/814 | revoke calls min/avg/max = 1/1/1
+flat descendants=14 | derive cycles min/avg/max = 5572/5572/5572 | revoke cycles min/avg/max = 852/852/852 | revoke calls min/avg/max = 1/1/1
+flat descendants=15 | derive cycles min/avg/max = 5968/5968/5968 | revoke cycles min/avg/max = 890/890/890 | revoke calls min/avg/max = 1/1/1
+flat descendants=16 | derive cycles min/avg/max = 6364/6364/6364 | revoke cycles min/avg/max = 928/928/928 | revoke calls min/avg/max = 1/1/1
+flat descendants=17 | derive cycles min/avg/max = 6760/6760/6760 | revoke cycles min/avg/max = 966/966/966 | revoke calls min/avg/max = 1/1/1
+flat descendants=18 | derive cycles min/avg/max = 7156/7156/7156 | revoke cycles min/avg/max = 1004/1004/1004 | revoke calls min/avg/max = 1/1/1
+flat descendants=19 | derive cycles min/avg/max = 7552/7552/7552 | revoke cycles min/avg/max = 1042/1042/1042 | revoke calls min/avg/max = 1/1/1
+flat descendants=20 | derive cycles min/avg/max = 7948/7948/7948 | revoke cycles min/avg/max = 1080/1080/1080 | revoke calls min/avg/max = 1/1/1
+flat descendants=21 | derive cycles min/avg/max = 8344/8344/8344 | revoke cycles min/avg/max = 1118/1118/1118 | revoke calls min/avg/max = 1/1/1
+flat descendants=22 | derive cycles min/avg/max = 8740/8740/8740 | revoke cycles min/avg/max = 1156/1156/1156 | revoke calls min/avg/max = 1/1/1
+flat descendants=23 | derive cycles min/avg/max = 9136/9136/9136 | revoke cycles min/avg/max = 1194/1194/1194 | revoke calls min/avg/max = 1/1/1
+flat descendants=24 | derive cycles min/avg/max = 9532/9532/9532 | revoke cycles min/avg/max = 1232/1232/1232 | revoke calls min/avg/max = 1/1/1
+flat descendants=25 | derive cycles min/avg/max = 9928/9928/9928 | revoke cycles min/avg/max = 1270/1270/1270 | revoke calls min/avg/max = 1/1/1
+flat descendants=26 | derive cycles min/avg/max = 10324/10324/10324 | revoke cycles min/avg/max = 1308/1308/1308 | revoke calls min/avg/max = 1/1/1
+flat descendants=27 | derive cycles min/avg/max = 10720/10720/10720 | revoke cycles min/avg/max = 1346/1346/1346 | revoke calls min/avg/max = 1/1/1
+flat descendants=28 | derive cycles min/avg/max = 11116/11116/11116 | revoke cycles min/avg/max = 1384/1384/1384 | revoke calls min/avg/max = 1/1/1
+flat descendants=29 | derive cycles min/avg/max = 11512/11512/11512 | revoke cycles min/avg/max = 1422/1422/1422 | revoke calls min/avg/max = 1/1/1
+flat descendants=30 | derive cycles min/avg/max = 11908/11908/11908 | revoke cycles min/avg/max = 1460/1460/1460 | revoke calls min/avg/max = 1/1/1
+flat descendants=31 | derive cycles min/avg/max = 12304/12304/12304 | revoke cycles min/avg/max = 1498/1498/1498 | revoke calls min/avg/max = 1/1/1
+flat descendants=32 | derive cycles min/avg/max = 12700/12700/12700 | revoke cycles min/avg/max = 1536/1536/1536 | revoke calls min/avg/max = 1/1/1
+flat descendants=33 | derive cycles min/avg/max = 13096/13096/13096 | revoke cycles min/avg/max = 1574/1574/1574 | revoke calls min/avg/max = 1/1/1
+flat descendants=34 | derive cycles min/avg/max = 13492/13492/13492 | revoke cycles min/avg/max = 1612/1612/1612 | revoke calls min/avg/max = 1/1/1
+flat descendants=35 | derive cycles min/avg/max = 13888/13888/13888 | revoke cycles min/avg/max = 1650/1650/1650 | revoke calls min/avg/max = 1/1/1
+flat descendants=36 | derive cycles min/avg/max = 14284/14284/14284 | revoke cycles min/avg/max = 1688/1688/1688 | revoke calls min/avg/max = 1/1/1
+flat descendants=37 | derive cycles min/avg/max = 14680/14680/14680 | revoke cycles min/avg/max = 1726/1726/1726 | revoke calls min/avg/max = 1/1/1
+flat descendants=38 | derive cycles min/avg/max = 15076/15076/15076 | revoke cycles min/avg/max = 1764/1764/1764 | revoke calls min/avg/max = 1/1/1
+flat descendants=39 | derive cycles min/avg/max = 15472/15472/15472 | revoke cycles min/avg/max = 1802/1802/1802 | revoke calls min/avg/max = 1/1/1
+flat descendants=40 | derive cycles min/avg/max = 15868/15868/15868 | revoke cycles min/avg/max = 1840/1840/1840 | revoke calls min/avg/max = 1/1/1
+flat descendants=41 | derive cycles min/avg/max = 16264/16264/16264 | revoke cycles min/avg/max = 1878/1878/1878 | revoke calls min/avg/max = 1/1/1
+flat descendants=42 | derive cycles min/avg/max = 16660/16660/16660 | revoke cycles min/avg/max = 1916/1916/1916 | revoke calls min/avg/max = 1/1/1
+flat descendants=43 | derive cycles min/avg/max = 17056/17056/17056 | revoke cycles min/avg/max = 1954/1954/1954 | revoke calls min/avg/max = 1/1/1
+flat descendants=44 | derive cycles min/avg/max = 17452/17452/17452 | revoke cycles min/avg/max = 1992/1992/1992 | revoke calls min/avg/max = 1/1/1
+flat descendants=45 | derive cycles min/avg/max = 17848/17848/17848 | revoke cycles min/avg/max = 2030/2030/2030 | revoke calls min/avg/max = 1/1/1
+flat descendants=46 | derive cycles min/avg/max = 18244/18244/18244 | revoke cycles min/avg/max = 2068/2068/2068 | revoke calls min/avg/max = 1/1/1
+flat descendants=47 | derive cycles min/avg/max = 18640/18640/18640 | revoke cycles min/avg/max = 2106/2106/2106 | revoke calls min/avg/max = 1/1/1
+flat descendants=48 | derive cycles min/avg/max = 19036/19036/19036 | revoke cycles min/avg/max = 2144/2144/2144 | revoke calls min/avg/max = 1/1/1
+flat descendants=49 | derive cycles min/avg/max = 19432/19432/19432 | revoke cycles min/avg/max = 2182/2182/2182 | revoke calls min/avg/max = 1/1/1
+flat descendants=50 | derive cycles min/avg/max = 19828/19828/19828 | revoke cycles min/avg/max = 2220/2220/2220 | revoke calls min/avg/max = 1/1/1
+flat descendants=51 | derive cycles min/avg/max = 20224/20224/20224 | revoke cycles min/avg/max = 2258/2258/2258 | revoke calls min/avg/max = 1/1/1
+flat descendants=52 | derive cycles min/avg/max = 20620/20620/20620 | revoke cycles min/avg/max = 2296/2296/2296 | revoke calls min/avg/max = 1/1/1
+flat descendants=53 | derive cycles min/avg/max = 21016/21016/21016 | revoke cycles min/avg/max = 2334/2334/2334 | revoke calls min/avg/max = 1/1/1
+flat descendants=54 | derive cycles min/avg/max = 21412/21412/21412 | revoke cycles min/avg/max = 2372/2372/2372 | revoke calls min/avg/max = 1/1/1
+flat descendants=55 | derive cycles min/avg/max = 21808/21808/21808 | revoke cycles min/avg/max = 2410/2410/2410 | revoke calls min/avg/max = 1/1/1
+flat descendants=56 | derive cycles min/avg/max = 22204/22204/22204 | revoke cycles min/avg/max = 2448/2448/2448 | revoke calls min/avg/max = 1/1/1
+flat descendants=57 | derive cycles min/avg/max = 22600/22600/22600 | revoke cycles min/avg/max = 2486/2486/2486 | revoke calls min/avg/max = 1/1/1
+flat descendants=58 | derive cycles min/avg/max = 22996/22996/22996 | revoke cycles min/avg/max = 2524/2524/2524 | revoke calls min/avg/max = 1/1/1
+flat descendants=59 | derive cycles min/avg/max = 23392/23392/23392 | revoke cycles min/avg/max = 2562/2562/2562 | revoke calls min/avg/max = 1/1/1
+flat descendants=60 | derive cycles min/avg/max = 23788/23788/23788 | revoke cycles min/avg/max = 2600/2600/2600 | revoke calls min/avg/max = 1/1/1
+flat descendants=61 | derive cycles min/avg/max = 24184/24184/24184 | revoke cycles min/avg/max = 2638/2638/2638 | revoke calls min/avg/max = 1/1/1
+flat descendants=62 | derive cycles min/avg/max = 24580/24580/24580 | revoke cycles min/avg/max = 2676/2676/2676 | revoke calls min/avg/max = 1/1/1
+flat descendants=63 | derive cycles min/avg/max = 24976/24976/24976 | revoke cycles min/avg/max = 2714/2714/2714 | revoke calls min/avg/max = 1/1/1
+
+=== profile: chain ===
+chain descendants=1 | derive cycles min/avg/max = 416/416/416 | revoke cycles min/avg/max = 358/358/358 | revoke calls min/avg/max = 1/1/1
+chain descendants=2 | derive cycles min/avg/max = 816/816/816 | revoke cycles min/avg/max = 396/396/396 | revoke calls min/avg/max = 1/1/1
+chain descendants=3 | derive cycles min/avg/max = 1216/1216/1216 | revoke cycles min/avg/max = 434/434/434 | revoke calls min/avg/max = 1/1/1
+chain descendants=4 | derive cycles min/avg/max = 1616/1616/1616 | revoke cycles min/avg/max = 472/472/472 | revoke calls min/avg/max = 1/1/1
+chain descendants=5 | derive cycles min/avg/max = 2016/2016/2016 | revoke cycles min/avg/max = 510/510/510 | revoke calls min/avg/max = 1/1/1
+chain descendants=6 | derive cycles min/avg/max = 2416/2416/2416 | revoke cycles min/avg/max = 548/548/548 | revoke calls min/avg/max = 1/1/1
+chain descendants=7 | derive cycles min/avg/max = 2816/2816/2816 | revoke cycles min/avg/max = 586/586/586 | revoke calls min/avg/max = 1/1/1
+chain descendants=8 | derive cycles min/avg/max = 3216/3216/3216 | revoke cycles min/avg/max = 624/624/624 | revoke calls min/avg/max = 1/1/1
+chain descendants=9 | derive cycles min/avg/max = 3616/3616/3616 | revoke cycles min/avg/max = 662/662/662 | revoke calls min/avg/max = 1/1/1
+chain descendants=10 | derive cycles min/avg/max = 4016/4016/4016 | revoke cycles min/avg/max = 700/700/700 | revoke calls min/avg/max = 1/1/1
+chain descendants=11 | derive cycles min/avg/max = 4416/4416/4416 | revoke cycles min/avg/max = 738/738/738 | revoke calls min/avg/max = 1/1/1
+chain descendants=12 | derive cycles min/avg/max = 4816/4816/4816 | revoke cycles min/avg/max = 776/776/776 | revoke calls min/avg/max = 1/1/1
+chain descendants=13 | derive cycles min/avg/max = 5216/5216/5216 | revoke cycles min/avg/max = 814/814/814 | revoke calls min/avg/max = 1/1/1
+chain descendants=14 | derive cycles min/avg/max = 5616/5616/5616 | revoke cycles min/avg/max = 852/852/852 | revoke calls min/avg/max = 1/1/1
+chain descendants=15 | derive cycles min/avg/max = 6016/6016/6016 | revoke cycles min/avg/max = 890/890/890 | revoke calls min/avg/max = 1/1/1
+chain descendants=16 | derive cycles min/avg/max = 6416/6416/6416 | revoke cycles min/avg/max = 928/928/928 | revoke calls min/avg/max = 1/1/1
+chain descendants=17 | derive cycles min/avg/max = 6816/6816/6816 | revoke cycles min/avg/max = 966/966/966 | revoke calls min/avg/max = 1/1/1
+chain descendants=18 | derive cycles min/avg/max = 7216/7216/7216 | revoke cycles min/avg/max = 1004/1004/1004 | revoke calls min/avg/max = 1/1/1
+chain descendants=19 | derive cycles min/avg/max = 7616/7616/7616 | revoke cycles min/avg/max = 1042/1042/1042 | revoke calls min/avg/max = 1/1/1
+chain descendants=20 | derive cycles min/avg/max = 8016/8016/8016 | revoke cycles min/avg/max = 1080/1080/1080 | revoke calls min/avg/max = 1/1/1
+chain descendants=21 | derive cycles min/avg/max = 8416/8416/8416 | revoke cycles min/avg/max = 1118/1118/1118 | revoke calls min/avg/max = 1/1/1
+chain descendants=22 | derive cycles min/avg/max = 8816/8816/8816 | revoke cycles min/avg/max = 1156/1156/1156 | revoke calls min/avg/max = 1/1/1
+chain descendants=23 | derive cycles min/avg/max = 9216/9216/9216 | revoke cycles min/avg/max = 1194/1194/1194 | revoke calls min/avg/max = 1/1/1
+chain descendants=24 | derive cycles min/avg/max = 9616/9616/9616 | revoke cycles min/avg/max = 1232/1232/1232 | revoke calls min/avg/max = 1/1/1
+chain descendants=25 | derive cycles min/avg/max = 10016/10016/10016 | revoke cycles min/avg/max = 1270/1270/1270 | revoke calls min/avg/max = 1/1/1
+chain descendants=26 | derive cycles min/avg/max = 10416/10416/10416 | revoke cycles min/avg/max = 1308/1308/1308 | revoke calls min/avg/max = 1/1/1
+chain descendants=27 | derive cycles min/avg/max = 10816/10816/10816 | revoke cycles min/avg/max = 1346/1346/1346 | revoke calls min/avg/max = 1/1/1
+chain descendants=28 | derive cycles min/avg/max = 11216/11216/11216 | revoke cycles min/avg/max = 1384/1384/1384 | revoke calls min/avg/max = 1/1/1
+chain descendants=29 | derive cycles min/avg/max = 11616/11616/11616 | revoke cycles min/avg/max = 1422/1422/1422 | revoke calls min/avg/max = 1/1/1
+chain descendants=30 | derive cycles min/avg/max = 12016/12016/12016 | revoke cycles min/avg/max = 1460/1460/1460 | revoke calls min/avg/max = 1/1/1
+chain descendants=31 | derive cycles min/avg/max = 12416/12416/12416 | revoke cycles min/avg/max = 1498/1498/1498 | revoke calls min/avg/max = 1/1/1
+chain descendants=32 | derive cycles min/avg/max = 12816/12816/12816 | revoke cycles min/avg/max = 1536/1536/1536 | revoke calls min/avg/max = 1/1/1
+chain descendants=33 | derive cycles min/avg/max = 13216/13216/13216 | revoke cycles min/avg/max = 1574/1574/1574 | revoke calls min/avg/max = 1/1/1
+chain descendants=34 | derive cycles min/avg/max = 13616/13616/13616 | revoke cycles min/avg/max = 1612/1612/1612 | revoke calls min/avg/max = 1/1/1
+chain descendants=35 | derive cycles min/avg/max = 14016/14016/14016 | revoke cycles min/avg/max = 1650/1650/1650 | revoke calls min/avg/max = 1/1/1
+chain descendants=36 | derive cycles min/avg/max = 14416/14416/14416 | revoke cycles min/avg/max = 1688/1688/1688 | revoke calls min/avg/max = 1/1/1
+chain descendants=37 | derive cycles min/avg/max = 14816/14816/14816 | revoke cycles min/avg/max = 1726/1726/1726 | revoke calls min/avg/max = 1/1/1
+chain descendants=38 | derive cycles min/avg/max = 15216/15216/15216 | revoke cycles min/avg/max = 1764/1764/1764 | revoke calls min/avg/max = 1/1/1
+chain descendants=39 | derive cycles min/avg/max = 15616/15616/15616 | revoke cycles min/avg/max = 1802/1802/1802 | revoke calls min/avg/max = 1/1/1
+chain descendants=40 | derive cycles min/avg/max = 16016/16016/16016 | revoke cycles min/avg/max = 1840/1840/1840 | revoke calls min/avg/max = 1/1/1
+chain descendants=41 | derive cycles min/avg/max = 16416/16416/16416 | revoke cycles min/avg/max = 1878/1878/1878 | revoke calls min/avg/max = 1/1/1
+chain descendants=42 | derive cycles min/avg/max = 16816/16816/16816 | revoke cycles min/avg/max = 1916/1916/1916 | revoke calls min/avg/max = 1/1/1
+chain descendants=43 | derive cycles min/avg/max = 17216/17216/17216 | revoke cycles min/avg/max = 1954/1954/1954 | revoke calls min/avg/max = 1/1/1
+chain descendants=44 | derive cycles min/avg/max = 17616/17616/17616 | revoke cycles min/avg/max = 1992/1992/1992 | revoke calls min/avg/max = 1/1/1
+chain descendants=45 | derive cycles min/avg/max = 18016/18016/18016 | revoke cycles min/avg/max = 2030/2030/2030 | revoke calls min/avg/max = 1/1/1
+chain descendants=46 | derive cycles min/avg/max = 18416/18416/18416 | revoke cycles min/avg/max = 2068/2068/2068 | revoke calls min/avg/max = 1/1/1
+chain descendants=47 | derive cycles min/avg/max = 18816/18816/18816 | revoke cycles min/avg/max = 2106/2106/2106 | revoke calls min/avg/max = 1/1/1
+chain descendants=48 | derive cycles min/avg/max = 19216/19216/19216 | revoke cycles min/avg/max = 2144/2144/2144 | revoke calls min/avg/max = 1/1/1
+chain descendants=49 | derive cycles min/avg/max = 19616/19616/19616 | revoke cycles min/avg/max = 2182/2182/2182 | revoke calls min/avg/max = 1/1/1
+chain descendants=50 | derive cycles min/avg/max = 20016/20016/20016 | revoke cycles min/avg/max = 2220/2220/2220 | revoke calls min/avg/max = 1/1/1
+chain descendants=51 | derive cycles min/avg/max = 20416/20416/20416 | revoke cycles min/avg/max = 2258/2258/2258 | revoke calls min/avg/max = 1/1/1
+chain descendants=52 | derive cycles min/avg/max = 20816/20816/20816 | revoke cycles min/avg/max = 2296/2296/2296 | revoke calls min/avg/max = 1/1/1
+chain descendants=53 | derive cycles min/avg/max = 21216/21216/21216 | revoke cycles min/avg/max = 2334/2334/2334 | revoke calls min/avg/max = 1/1/1
+chain descendants=54 | derive cycles min/avg/max = 21616/21616/21616 | revoke cycles min/avg/max = 2372/2372/2372 | revoke calls min/avg/max = 1/1/1
+chain descendants=55 | derive cycles min/avg/max = 22016/22016/22016 | revoke cycles min/avg/max = 2410/2410/2410 | revoke calls min/avg/max = 1/1/1
+chain descendants=56 | derive cycles min/avg/max = 22416/22416/22416 | revoke cycles min/avg/max = 2448/2448/2448 | revoke calls min/avg/max = 1/1/1
+chain descendants=57 | derive cycles min/avg/max = 22816/22816/22816 | revoke cycles min/avg/max = 2486/2486/2486 | revoke calls min/avg/max = 1/1/1
+chain descendants=58 | derive cycles min/avg/max = 23216/23216/23216 | revoke cycles min/avg/max = 2524/2524/2524 | revoke calls min/avg/max = 1/1/1
+chain descendants=59 | derive cycles min/avg/max = 23616/23616/23616 | revoke cycles min/avg/max = 2562/2562/2562 | revoke calls min/avg/max = 1/1/1
+chain descendants=60 | derive cycles min/avg/max = 24016/24016/24016 | revoke cycles min/avg/max = 2600/2600/2600 | revoke calls min/avg/max = 1/1/1
+chain descendants=61 | derive cycles min/avg/max = 24416/24416/24416 | revoke cycles min/avg/max = 2638/2638/2638 | revoke calls min/avg/max = 1/1/1
+chain descendants=62 | derive cycles min/avg/max = 24816/24816/24816 | revoke cycles min/avg/max = 2676/2676/2676 | revoke calls min/avg/max = 1/1/1
+chain descendants=63 | derive cycles min/avg/max = 25216/25216/25216 | revoke cycles min/avg/max = 2714/2714/2714 | revoke calls min/avg/max = 1/1/1
+
+benchmark_complete
+QEMU: Terminated
+

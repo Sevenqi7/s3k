@@ -16,7 +16,7 @@ _start:
 	li	t0,128
 	csrw    mie,t0
 	csrw	mcounteren,0xf
-	csrw	mcountinhibit,0x0
+	# csrw	mcountinhibit,0x0
 	csrw	scounteren,0xf
 
 	// Set the trap vector to the trap entry handler for handling traps.
