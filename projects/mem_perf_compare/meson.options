@@ -1,0 +1,2 @@
+option('platform', type : 'string', value : 'qemu_virt')
+option('uart_stride', type : 'integer', min : 1, max : 16, value : 1, yield : true)
