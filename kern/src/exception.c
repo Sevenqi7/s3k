@@ -1,6 +1,7 @@
 #include "exception.h"
 
 #include "current.h"
+#include "mem.h"
 
 enum exception_cause {
 	INSTRUCTION_ADDRESS_MISALIGNED = 0,
@@ -17,6 +18,7 @@ enum exception_cause {
 	INSTRUCTION_PAGE_FAULT = 12,
 	LOAD_PAGE_FAULT = 13,
 	STORE_AMO_PAGE_FAULT = 15,
+	CLB_MISS = 24,
 };
 
 /* mret instruction encoding */
@@ -52,11 +54,23 @@ proc_t *_handle_delegate(word_t cause, word_t tval)
 	return current;
 }
 
+static proc_t *_handle_clb_miss(word_t tval)
+{
+	if (mem_clb_fill(current->pid, tval) == ERR_SUCCESS) {
+		return current;
+	}
+
+	return _handle_delegate(CLB_MISS, tval);
+}
+
 proc_t *exception_handler(word_t cause, word_t tval)
 {
 	// If mret instruction
 	if (cause == ILLEGAL_INSTRUCTION && tval == MRET) {
 		return _handle_mret();
+	}
+	if (cause == CLB_MISS) {
+		return _handle_clb_miss(tval);
 	}
 	// If not mret instruction
 	return _handle_delegate(cause, tval);

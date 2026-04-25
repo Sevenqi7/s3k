@@ -13,19 +13,19 @@ SECTIONS {
     .text : {
         *(.text.init)       /* Initialization code. */
         *(.text .text.*)    /* Main code. */
-    } > RAM AT > RAM
+    } > RAM
 
     /* Data section */
     .data : ALIGN (8) {
         _data = .;          /* Start of the data section. */
         *(.data .data.*)    /* Initialized data. */
-    } > RAM AT > RAM
+    } > RAM
 
     /* BSS section */
     .bss : ALIGN (8) {
         _bss = .;           /* Start of uninitialized data. */
         *(.bss .bss.*)      /* Uninitialized data. */
-    } > RAM AT > RAM
+    } > RAM
     _end = ALIGN(8);    /* End of allocated sections. */
 
     /* Global pointer and stack */

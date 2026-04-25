@@ -20,6 +20,21 @@ typedef struct {
 void mem_init(mem_t init_mems[]);
 
 /**
+ * @brief Enables or disables CLB-based memory access control globally.
+ *
+ * This only controls the hardware CLB path. Legacy PMP/system-call based
+ * memory capability management remains available regardless of this setting.
+ *
+ * @param enabled True to enable CLB checks, false to disable them.
+ */
+void mem_clb_set_enabled(bool enabled);
+
+/**
+ * @brief Returns whether CLB-based memory access control is enabled.
+ */
+bool mem_clb_enabled(void);
+
+/**
  * @brief Checks if the memory capability is valid for the given owner and index.
  *
  * This function checks if the memory capability at the given index is valid
@@ -140,3 +155,13 @@ int mem_pmp_get(pid_t owner, index_t i, pmp_slot_t *slot, mem_perm_t *rwx, pmp_a
  *         ERR_INVALID_ACCESS if the owner does not match the entry in the memory table.
  */
 int mem_pmp_clear(pid_t owner, index_t i);
+
+/**
+ * Fills a CLB entry for a faulting address by scanning the target process's
+ * memory capabilities in the capability table.
+ *
+ * @param owner The process ID of the owner of the memory capability.
+ * @param addr The faulting address.
+ * @return ERR_SUCCESS if a matching capability was found and filled.
+ */
+int mem_clb_fill(pid_t owner, word_t addr);

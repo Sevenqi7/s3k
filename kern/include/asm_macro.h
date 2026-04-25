@@ -58,3 +58,8 @@
 #define PROC_PMPADDR7 (OFFSET_SIZE * 40) ///< Offset for the eighth PMP address register.
 #define PROC_PMPCFG0 (OFFSET_SIZE * 41)	 ///< Offset for the first PMP configuration register.
 #define PROC_PMPCFG1 (OFFSET_SIZE * 42)	 ///< Offset for the second PMP configuration register.
+#define PROC_TIMEOUT (OFFSET_SIZE * 48)	 ///< Offset for the process timeout.
+#define PROC_PID (OFFSET_SIZE * 49)	 ///< Offset for the process identifier.
+#define PROC_CFR_BASE (OFFSET_SIZE * 50) ///< Offset for the saved CFR base register.
+#define PROC_CFR_LIMIT (OFFSET_SIZE * 51) ///< Offset for the saved CFR limit register.
+#define PROC_CFR_META (OFFSET_SIZE * 52) ///< Offset for the saved CFR metadata register.

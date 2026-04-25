@@ -32,6 +32,9 @@ typedef struct proc {
 
 	uint64_t timeout; ///< Timeout for the process, used for scheduling.
 	word_t pid;	  ///< Process ID.
+	struct {
+		word_t base, limit, meta;
+	} cfr; ///< User-visible CLB fetch registers saved as process context.
 } __attribute__((aligned(sizeof(word_t)))) proc_t;
 
 typedef enum {

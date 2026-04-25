@@ -17,6 +17,7 @@ typedef uint8_t s3k_hart_t;	   ///< Hart type for capabilities.
 typedef uint16_t s3k_time_slot_t;  ///< Time slot type for capabilities.
 typedef uint32_t s3k_mem_addr_t;   ///< Memory address type for capabilities.
 typedef uint8_t s3k_pmp_slot_t;	   ///< PMP slot type for capabilities.
+typedef uint8_t s3k_clb_line_t;	   ///< CLB line type for CLB-managed entries.
 typedef uint8_t s3k_cap_slot_t;	   ///< Capability slot type for capabilities.
 typedef uint8_t s3k_mem_perm_t;	   ///< Memory permission type for capabilities.
 typedef uint8_t s3k_ipc_mode_t;	   ///< IPC mode type for capabilities.

@@ -37,6 +37,10 @@ void kernel_init(void)
 	mem_pmp_set((pid_t)1, (index_t)0, (pmp_slot_t)1, RAM_PERM, pmp_napot_encode(RAM_BASE, RAM_SIZE));
 	mem_pmp_set((pid_t)1, (index_t)MAX_MEMORY_FUEL, (pmp_slot_t)2, UART_PERM,
 		    pmp_napot_encode(UART_BASE, UART_SIZE));
+
+#if _CLB_ACCESS_CTRL_DEFAULT
+	mem_clb_set_enabled(true);
+#endif
 }
 
 void temporal_fence(void)

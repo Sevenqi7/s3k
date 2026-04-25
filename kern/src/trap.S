@@ -57,7 +57,6 @@ trap_entry:
 	csrr	t0,mscratch		// Get user tp.
 	SREG	t0,PROC_TP(tp)		// Save register tp.
 
-
 	// Set up global and stack pointers for the kernel.
 	.option push
 	.option norelax
@@ -87,7 +86,17 @@ _trap_switch:
 	// Check if a context switch is needed.
 	// If the current process (a0) is the same as the next process (tp),
 	// jump directly to `trap_exit` without performing a context switch.
-	beq	a0,tp,trap_exit
+	beq	a0,tp,trap_exit_no_cfr
+
+	// Only save CFR state when execution is actually moving away from
+	// the current process. This keeps legacy syscall overhead low while
+	// still preventing cross-process leakage.
+	csrr	t0,0xCC0
+	SREG	t0,PROC_CFR_BASE(tp)
+	csrr	t0,0xCC1
+	SREG	t0,PROC_CFR_LIMIT(tp)
+	csrr	t0,0xCC2
+	SREG	t0,PROC_CFR_META(tp)
 
 	// Atomically update the process state to indicate it is no longer running.
 	// This ensures that the process state is updated safely in a multi-core environment.
@@ -123,12 +132,36 @@ trap_resume:
 	csrw	pmpaddr6,s6		// Write PMP address to pmpaddr6.
 	csrw	pmpaddr7,s7		// Write PMP address to pmpaddr7.
 
+	// Tag user execution with the process identifier via satp.asid.
+	LREG	t0,PROC_PID(tp)
+#if __riscv_xlen == 32
+	slli	t0,t0,22
+#else
+	slli	t0,t0,44
+#endif
+	csrw	satp,t0
+
 
 trap_exit:
 	// Restore trap context and return to the next instruction.
 	LREG	t0,PROC_PC(tp)		// Restore program counter.
 	csrw	mepc,t0			// Write program counter back to mepc.
 
+	// Restore the process-visible CLB fetch registers for the resumed process.
+	LREG	t0,PROC_CFR_BASE(tp)
+	csrw	0xCC0,t0
+	LREG	t0,PROC_CFR_LIMIT(tp)
+	csrw	0xCC1,t0
+	LREG	t0,PROC_CFR_META(tp)
+	csrw	0xCC2,t0
+	j	trap_exit_common
+
+trap_exit_no_cfr:
+	// Restore trap context and return to the next instruction.
+	LREG	t0,PROC_PC(tp)		// Restore program counter.
+	csrw	mepc,t0			// Write program counter back to mepc.
+
+trap_exit_common:
 	LREG	t0,PROC_TP(tp)		// Save user TP to mscratch.
 	csrw	mscratch,t0
 	LREG	ra,PROC_RA(tp)		// Restore return address.
