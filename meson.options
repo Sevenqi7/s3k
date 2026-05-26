@@ -17,4 +17,8 @@ option('cspad', type : 'integer', value : 0, yield : true)
 # Microseconds per time slot
 option('timeslotus', type : 'integer', min : 1, max : 1000000, value : 1000, yield : true)
 # Enable CLB-based memory access control by default at kernel boot.
+# The s3k-clb branch assumes CLB CSRs and instructions are available; disabling
+# this option keeps the legacy PMP/syscall path as the default access-control path.
 option('clb_access_ctrl', type : 'boolean', value : false, yield : true)
+# Number of CLB cache lines implemented by the RTL/kernel contract.
+option('clb_lines', type : 'integer', min : 1, max : 64, value : 8, yield : true)

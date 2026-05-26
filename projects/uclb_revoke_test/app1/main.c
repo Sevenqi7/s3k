@@ -8,8 +8,17 @@
 #define BENCH_BASE 0x80020000U
 #define BENCH_REGION_SIZE 0x1000U
 #define BENCH_STRIDE 0x1000U
+#ifndef BENCH_WARMUP
 #define BENCH_WARMUP 3U
+#endif
+
+#ifndef BENCH_SAMPLES
 #define BENCH_SAMPLES 10U
+#endif
+
+#ifndef BENCH_MAX_DESCENDANTS
+#define BENCH_MAX_DESCENDANTS 0U
+#endif
 
 typedef int (*build_tree_fn_t)(s3k_index_t root, unsigned descendants);
 
@@ -284,6 +293,9 @@ int main(void)
 	}
 
 	max_descendants = (ram_cap.csize > 0) ? (unsigned)(ram_cap.csize - 1) : 0;
+	if (BENCH_MAX_DESCENDANTS != 0U && max_descendants > BENCH_MAX_DESCENDANTS) {
+		max_descendants = BENCH_MAX_DESCENDANTS;
+	}
 
 	print_config(&ram_cap, max_descendants);
 

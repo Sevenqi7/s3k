@@ -111,7 +111,7 @@ typedef enum capty {
 #define INVALID_PID ((pid_t)0)					       ///< Invalid PID constant.
 #define MAX_PID ((pid_t)_MAX_PID)				       ///< Maximum PID constant.
 #define MAX_PMP_SLOT ((pmp_slot_t)_MAX_PMP_SLOT)		       ///< Maximum PMP slot constant.
-#define MAX_CLB_LINE ((clb_line_t)_MAX_PMP_SLOT)		       ///< Maximum CLB line constant.
+#define MAX_CLB_LINE ((clb_line_t)_MAX_CLB_LINE)		       ///< Maximum CLB line constant.
 #define MAX_MEMORY_FUEL ((fuel_t)_MAX_MEMORY_FUEL)		       ///< Maximum memory capabilities.
 #define MEM_TABLE_SIZE ((index_t)(MAX_MEMORY_FUEL * _NUM_MEMORY_CAPS)) ///< Maximum memory index.
 #define NUM_MEMORY_CAPS ((index_t)_NUM_MEMORY_CAPS)		       ///< Number of memory capability slots.

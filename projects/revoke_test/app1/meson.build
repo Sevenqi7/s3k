@@ -9,6 +9,9 @@ revoke_test_elf = executable(
 	c_args: [
 		'-specs=picolibc.specs',
 		'-DUART_REG_STRIDE=' + get_option('uart_stride').to_string(),
+		'-DBENCH_MAX_DESCENDANTS=' + get_option('bench_max_descendants').to_string(),
+		'-DBENCH_WARMUP=' + get_option('bench_warmup').to_string(),
+		'-DBENCH_SAMPLES=' + get_option('bench_samples').to_string(),
 	],
 	link_args: [
 		'-nostartfiles',
